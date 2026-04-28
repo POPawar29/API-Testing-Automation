@@ -1,0 +1,236 @@
+{
+  "info": {
+    "_postman_id": "8c1f289f-62c3-40d5-8f98-329b6963afcf",
+    "name": "API_Chaning_Prac",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53170347"
+  },
+  "item": [
+    {
+      "name": "Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let resid=pm.response.json();",
+              "let res=resid[\"id\"]",
+              "pm.environment.set(\"user_id\",res)",
+              "",
+              "",
+              "pm.test(\"status code\",function(){",
+              "    pm.response.to.have.status(201)",
+              "});",
+              "",
+              "pm.test(\"header\",function(){",
+              "",
+              "   pm.response.to.have.header(\"content-type\",\"application/json; charset=utf-8\")",
+              "   ",
+              "});",
+              "pm.test(\"id verification\",function(){",
+              "   pm.expect(res).to.be.a(\"number\")",
+              "    ",
+              "});",
+              "pm.test(\"body\",function(){",
+              "    pm.expect(name).to.be.a(string)",
+              "})",
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "\r",
+              "\r",
+              "\r",
+              "let randomNum = Math.floor(Math.random() * 10000);\r",
+              "let name=randomNum;\r",
+              "let email=\"user\"+randomNum+\"@gmail.com\";\r",
+              "pm.environment.set(\"name\",name);\r",
+              "pm.environment.set(\"email\",email);\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n\r\n\r\n{\"name\":\"{{name}}\",\r\n \"gender\":\"male\",\r\n \"email\":\"{{email}}\", \r\n \"status\":\"active\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get_user_by_id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let res=pm.response.json() \r",
+              "\r",
+              "pm.test(\"check datatype of response body\",function(){\r",
+              "    pm.expect(res).to.be.a(\"object\")\r",
+              "    pm.expect(res.name).to.be.a(\"string\")\r",
+              "    pm.expect(res.email).to.be.a(\"string\")\r",
+              "})\r",
+              "\r",
+              "let schema={\r",
+              "  \r",
+              "  \"description\": \"\",\r",
+              "  \"type\": \"object\",\r",
+              "  \"properties\": {\r",
+              "    \"id\": {\r",
+              "      \"type\": \"number\"\r",
+              "    },\r",
+              "    \"name\": {\r",
+              "      \"type\": \"string\",\r",
+              "      \"minLength\": 1\r",
+              "    },\r",
+              "    \"email\": {\r",
+              "      \"type\": \"string\",\r",
+              "      \"minLength\": 1\r",
+              "    },\r",
+              "    \"gender\": {\r",
+              "      \"type\": \"string\",\r",
+              "      \"minLength\": 1\r",
+              "    },\r",
+              "    \"status\": {\r",
+              "      \"type\": \"string\",\r",
+              "      \"minLength\": 1\r",
+              "    }\r",
+              "  },\r",
+              "  \"required\": [\r",
+              "    \"id\",\r",
+              "    \"name\",\r",
+              "    \"email\",\r",
+              "    \"gender\",\r",
+              "    \"status\"\r",
+              "  ]\r",
+              "}\r",
+              "\r",
+              "\r",
+              "pm.test(\"schema validation\",function(){\r",
+              "    pm.response.to.have.jsonSchema(schema)\r",
+              "})\r",
+              "\r",
+              "pm.test(\"id is correct\",function(){\r",
+              "    pm.expect(res.id).to.eql(pm.environment.id)       \r",
+              " \r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{user_id}}",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "change_gender",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "delete_user",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "23b7003d16c9686ae4caed487010c44f74b7af584ff46c0eab31d10afdd19451",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
